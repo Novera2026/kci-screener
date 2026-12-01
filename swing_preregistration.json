@@ -1,0 +1,177 @@
+{
+  "schema": "kci_swing_preregistration/1",
+  "registration": {
+    "id": "kci-swing-shadow-prereg-v1",
+    "registered": "2026-12-01",
+    "timezone": "KST",
+    "text": "Pre-registration v1 — registered 2026-12-01 (KST) by the owner, before any new data; the owner's decisions of 2026-12-01 ~15:30 KST (still before any new data) are written in below. Rule set v3 (hash 1291206b29ef), swing.py rule-code hash 7a491c046439 (verify/compute the current value and record both; if they differ, STOP and report). Rule set v3 = v2 (hash 9573ba77081c, swing.py 982f86e4439e) with one data rule changed by the owner: the dirty-jump threshold swing.JUMP raised from 30.5% to 35%, because since 2026-09 genuine limit-up sessions reach up to +33% versus the previous Naver close; no bar in the 2016-12 → 2026-08 data falls in (30.5%, 35%]. A full backtest rerun under v3 leaves the in-sample results, the chosen combos (main, PIT-400, PIT-300) and every gate verdict unchanged; only S3 has 3 out-of-sample trades changed (signals in 2026-11) and the random-baseline draws shift slightly. Strategies (frozen params, exactly the in-sample chosen combos of the report + one declared extra): S1 n50-k2.0-m2.5-r1; S2 ma20-t3R-r1; S3 3m-top10-r0; S4 rsi5-nostop-r1; S3b 3m-top10-r1 (declared as 5th test now). First signal session: 2026-12-02 (entries from the next session's open). Universe: each session's top 500 by market cap KOSPI+KOSDAQ, same exclusions as backtest_swing. Costs 0.50% per round trip. Gate, evaluated ONCE per strategy when it first has ≥ 80 closed trades whose signals span ≥ 6 distinct calendar months (owner decision: with 1 signal month the month-clustered CI is undefined and the gate would fail on the calendar, not the data): (1) ≥ 80 closed trades from ≥ 6 signal months; (2) mean per-trade return after costs > 0 AND month-clustered bootstrap 95% CI lower bound > 0, with Holm adjustment across the 5 strategies (one-sided p ≤ 0.025 after Holm); (3) profit factor ≥ 1.20; (4) mean minus matched random-entry baseline > 0 with CI lower bound > 0, Holm-adjusted across 5 the same way; (5) splitting the strategy's closed trades into 3 consecutive equal-count blocks by exit date, mean after costs > 0 in at least 2 of 3 blocks (replaces the calendar-year criterion, which cannot apply to new data); (6) equal-risk portfolio simulation (0.5% risk per trade, max 10 positions, nominal 8% risk for no-stop trades) max drawdown ≤ 30%. Early stop (permanent, checked every session): after ≥ 40 closed trades from ≥ 6 signal months the upper bound of the 95% CI of mean per-trade return after costs < 0, OR the portfolio simulation drawdown since start > 30% (the drawdown rule needs no minimum). Outcomes: PASS → owner is asked to approve a public 1–2 month trial labelled 'thử nghiệm'; FAIL or early stop → strategy is retired, not modified to rescue it. No changes to this registration after 2026-12-01.",
+    "rule_set": {
+      "version": 3,
+      "rules_hash": "1291206b29ef",
+      "code_hash": "7a491c046439",
+      "rules_hash_of": "backtest_swing.rules_hash() — PROTOCOL v3 (cổng, danh mục, lưới, khớp lệnh, dữ liệu; v3 = v2 với swing.JUMP 0,35)",
+      "code_hash_of": "backtest_swing.code_hash() — sha256(swing.py)[:12]",
+      "swing_sha256": "7a491c0464398c1f1c7a67bbab25ddc753a8c90c32d7e5eabc3194987b8f33c8",
+      "backtest_swing_sha256": "ffafa154fb979bc9aed83107b23572a714a66d5ec1aad389416aebe6a5b0a687",
+      "sha256_of": "sha256 đầy đủ của swing.py và backtest_swing.py (thống kê cổng boot_ci/boot_p/mbb_stats/cluster_t/holm/profit_factor, danh mục, loại trừ, đối chứng) — swing_shadow.rule_check",
+      "replaces": {
+        "version": 2,
+        "rules_hash": "9573ba77081c",
+        "code_hash": "982f86e4439e",
+        "why": "anh quyết 01/12/2026: swing.JUMP 0,305 → 0,35"
+      }
+    },
+    "strategies": [
+      {
+        "id": "S1",
+        "combo": "S1:n50-k2.0-m2.5-r1",
+        "family": "S1",
+        "params": {
+          "n": 50,
+          "k": 2.0,
+          "m": 2.5,
+          "regime": true
+        }
+      },
+      {
+        "id": "S2",
+        "combo": "S2:ma20-t3R-r1",
+        "family": "S2",
+        "params": {
+          "ma": 20,
+          "tgt": 3.0,
+          "regime": true
+        }
+      },
+      {
+        "id": "S3",
+        "combo": "S3:3m-top10-r0",
+        "family": "S3",
+        "params": {
+          "look": "3",
+          "top": 10,
+          "regime": false
+        }
+      },
+      {
+        "id": "S4",
+        "combo": "S4:rsi5-nostop-r1",
+        "family": "S4",
+        "params": {
+          "rsi": 5,
+          "stop": false,
+          "regime": true
+        }
+      },
+      {
+        "id": "S3b",
+        "combo": "S3:3m-top10-r1",
+        "family": "S3",
+        "params": {
+          "look": "3",
+          "top": 10,
+          "regime": true
+        },
+        "note": "declared as 5th test now"
+      }
+    ],
+    "first_signal_session": "2026-12-02",
+    "entry": "signal at session close, entry at the next session's open",
+    "universe": {
+      "top_n": 500,
+      "markets": [
+        "KOSPI",
+        "KOSDAQ"
+      ],
+      "exclusions": "như backtest_swing: cổ phiếu ưu đãi, SPAC, ETF/ETN (stockEndType), REIT/quỹ hạ tầng"
+    },
+    "cost_rt": 0.005,
+    "gate": {
+      "evaluate": "once per strategy, when it first has ≥ 80 closed trades whose signals span ≥ 6 distinct calendar months",
+      "min_trades": 80,
+      "ci": 0.95,
+      "boot_n": 5000,
+      "clusters": "signal month",
+      "holm": {
+        "m": 5,
+        "alpha_one_sided": 0.025,
+        "criteria": [
+          2,
+          4
+        ]
+      },
+      "min_pf": 1.2,
+      "blocks": {
+        "n": 3,
+        "order": "exit date",
+        "min_positive": 2
+      },
+      "portfolio": {
+        "risk_per_trade": 0.005,
+        "max_positions": 10,
+        "nominal_risk_no_stop": 0.08
+      },
+      "max_mdd": 0.3,
+      "min_signal_months": 6
+    },
+    "early_stop": {
+      "min_trades": 40,
+      "ci_upper_below": 0.0,
+      "max_mdd": 0.3,
+      "permanent": true,
+      "ci_min_signal_months": 6
+    },
+    "outcomes": {
+      "pass": "owner is asked to approve a public 1–2 month trial labelled 'thử nghiệm'",
+      "fail_or_early_stop": "strategy is retired, not modified to rescue it"
+    },
+    "frozen_after": "2026-12-01",
+    "implementation": {
+      "author": "Claude soạn 01/12/2026 để hiện thực đúng đoạn 'text'; anh duyệt các quy ước này ngày 01/12/2026, trước phiên đầu 02/12/2026",
+      "rules": [
+        "Tín hiệu = swing.signal_mask (S3: swing.s3_rank trên danh sách phiên); khớp và thoát = swing.simulate trên nến Naver tải MỚI mỗi lượt từ mốc cố định 2025-01-01 (cùng mã nguồn với backtest_swing); không chồng lệnh cùng mã trong một chiến lược (như swing.run_stock). Mã đủ khởi động khi có ≥ 252 phiên tính tới phiên đó (swing 'valid'); không lọc theo độ dài cả chuỗi nến (phụ thuộc nến về sau).",
+        "Danh sách phiên D = top 500 vốn hóa Naver lấy lúc chạy sau phiên D (bỏ như backtest_swing.excluded, ETF/ETN theo stockEndType). Phiên bù khi chạy trễ: vốn hóa D ≈ vốn hóa lúc chạy × đóng cửa D / đóng cửa mới nhất (như backtest_swing.pit_ranks); sổ ghi rõ cách tính.",
+        "Đối chứng: 20 lệnh ngẫu nhiên cho mỗi lệnh thật, seed backtest_swing.seed_of(phiên tín hiệu, chiến lược, mã); rút MỘT lần khi lệnh thật khớp, từ các mã trong danh sách phiên tín hiệu có dữ liệu đủ 252 phiên sạch, có giao dịch ở phiên tín hiệu và có nến ở phiên kế tiếp, đúng trạng thái xuất phát của luật thoát (S3 giá > MA50, S4 giá ≤ MA5); lệnh rút không khớp được thì rút lại, tối đa 50 lần mỗi lệnh. TB đối chứng chỉ tính khi cả 20 lệnh rút đã đóng; lệnh rút bị bỏ vì nhảy giá bẩn (xác nhận như quy tắc 15) không được tính. Không rút được lệnh nào → chốt ngay là không có đối chứng; mã rút không có nến quá (giới hạn thời gian của luật thoát + 20) phiên ghi sau tín hiệu → coi như lệnh rút bị bỏ.",
+        "KTC: bootstrap cụm theo tháng tín hiệu, 5.000 lần (backtest_swing.boot_ci), seed seed_of(tổ hợp, 'shadow'), +1 cho chênh đối chứng. p một phía dùng cho Holm = max của 3 cách — đúng cách tiêu chí Holm (B) của backtest_swing.strict_view tính p trong báo cáo 01/12: bootstrap cụm tháng (#{TB* ≤ 0} + 1)/(B + 1) (backtest_swing.boot_p, cùng seed với KTC); bootstrap khối 3 tháng di động trên lưới tháng từ phiên ghi đầu tới phiên đóng băng (backtest_swing.mbb_stats, seed seed_of(tổ hợp, 'shadow-mbb'), +1 cho chênh); t cụm CR1 bậc tự do K − 1 (backtest_swing.cluster_t). Dưới 2 tháng tín hiệu → p không xác định, tính = 1.",
+        "Holm tuần tự: khi chấm chiến lược X, chiến lược đã chấm trước giữ p đã chấm; chiến lược chưa chấm hoặc đã dừng sớm tính p = 1 (bảo thủ hơn Holm đầy đủ); các chiến lược chấm cùng phiên tính chung.",
+        "Cổng: tập lệnh đóng băng ở phiên đầu tiên có ≥ 80 lệnh đã đóng VÀ tín hiệu của các lệnh đã đóng trải ≥ 6 tháng dương lịch khác nhau (chưa đủ 6 tháng thì tiếp tục ghi, số lệnh lúc đóng băng có thể lớn hơn 80); tiêu chí 1, 2, 3, 5, 6 tính tại phiên đó (danh mục tính tới phiên đó, lệnh còn mở định giá theo đóng cửa); tiêu chí 4 cần đối chứng của chính các lệnh đó đóng hết nên phán quyết được ghi MỘT lần ở phiên đối chứng cuối cùng đóng (tối đa 60 phiên sau khi đóng băng; quá hạn thì chấm với phần đối chứng đã đóng). Phán quyết không bao giờ tính lại.",
+        "Tiêu chí 5: lệnh xếp theo (ngày thoát, ngày tín hiệu, mã), chia 3 khối liên tiếp bằng numpy.array_split (80 lệnh → 27/27/26).",
+        "Tiêu chí 6 và dừng sớm: backtest_swing.portfolio (rủi ro 0,5%/lệnh, ≤ 10% vốn/vị thế, ≤ 10 vị thế, cùng ngày ưu tiên prio) chạy trên giá đánh dấu đã ghi trong sổ.",
+        "Dừng sớm kiểm MỌI phiên (đúng 'checked every session' của đoạn text) trên mọi lệnh đã đóng tính tới phiên đó, khi chiến lược đang ghi, đang chờ chấm cổng hoặc đã đạt; luật KTC chỉ áp dụng khi tín hiệu của các lệnh đã đóng trải ≥ 6 tháng, luật sụt giảm > 30% không cần số tháng: đang chờ chấm mà chạm điều kiện → dừng sớm, không ra phán quyết; đã đạt mà chạm → giữ nguyên phán quyết, chuyển sang dừng sớm (loại bỏ, không xin chạy thử).",
+        "Sau ĐẠT: vẫn ghi tiếp để theo dõi, phán quyết giữ nguyên (dừng sớm vẫn kiểm — quy tắc 9). Sau TRƯỢT hoặc dừng sớm: không ghi lệnh mới, lệnh đang giữ vẫn theo luật thoát tới khi đóng.",
+        "Nến coi là đã đóng sau 20:10 KST (swing.CLOSE_HHMM, sau phiên Nextrade).",
+        "Danh sách vốn hóa phải đủ: KOSPI và KOSDAQ đều có mặt và danh sách của mỗi sàn phải kéo xuống tới (hoặc dưới) vốn hóa của mã thứ 600 đủ điều kiện (Naver lỗi giữa chừng các trang → từ chối ghi, lượt sau chạy lại); danh sách phiên trùng < 90% với danh sách phiên ghi liền trước → từ chối ghi. Sổ ghi số mã mỗi sàn trong danh sách phiên.",
+        "Thiếu nến: mã tải lỗi được tải lại tuần tự một lần; còn > 1% danh sách phiên không có nến phiên đó → từ chối ghi (lượt sau bù); mã thiếu ghi vào sổ (không vào export). Ngày có nến ở ≥ 50% số mã mà chỉ số KOSPI không có → từ chối ghi.",
+        "Điều chỉnh giá lịch sử (chia tách, cổ phiếu thưởng, quyền mua — Naver trả giá đã điều chỉnh): lệnh đang giữ mà giá vào tính lại lệch > 0,5% nhưng ở mọi phiên đánh dấu thật đã ghi, đóng cửa mới / giá vào mới khớp giá đánh dấu cũ / giá vào cũ trong 0,5% → nhân giá vào, dừng lỗ, chốt lời và giá đánh dấu từ phiên vào lệnh với cùng hệ số (sự kiện 'rescale'), lệnh tiếp tục như backtest trên chuỗi đã điều chỉnh; không khớp → bỏ lệnh 'data_revised' (export đếm).",
+        "Nhảy giá bẩn khi đang giữ (swing.simulate 'dropped'; ngưỡng swing.JUMP = 35% của bộ luật v3): chỉ chốt bỏ lệnh khi đã có ≥ 2 phiên ghi sau phiên nhảy (phòng Naver điều chỉnh lịch sử chậm); trong lúc chờ, giá đánh dấu giữ giá đánh dấu trước đó. Sổ ghi kèm lợi suất sau phí tại đóng cửa phiên nhảy (shadow_ret) — chỉ tham khảo, không vào cổng; export đếm số lệnh và TB shadow_ret.",
+        "Mất dữ liệu: lệnh đang giữ mà mã không có nến ở 5 phiên ghi liên tiếp (hủy niêm yết, đổi mã, Naver không trả) → đóng cưỡng bức ở đóng cửa của phiên có nến thật cuối cùng đã ghi, lý do 'ngung_gd_huy_niem_yet', TÍNH vào thống kê. Ngừng giao dịch vẫn có nến khối lượng 0 nên theo swing.simulate (chờ, không bán được). Lệnh chờ khớp mà sau 5 phiên ghi vẫn chưa có nến phiên vào lệnh → hủy ('khong_co_nen').",
+        "Bù phiên: một lượt ghi tối đa 5 phiên (3 khi chưa có sổ); nhiều hơn cần cờ --catch-up do anh gõ. Mỗi dòng ghi số phiên trễ ('late'); export đếm số phiên ghi trễ.",
+        "Toàn vẹn: rule_set ghi sha256 đầy đủ của swing.py và backtest_swing.py; dòng đầu sổ ghi thêm sha256 của swing_shadow.py lúc mở sổ; lệch bất kỳ → từ chối ghi. Sau mỗi lần ghi, mốc swing_shadow_ledger.anchor.json (số dòng + sha256 của sổ, không có mã) được cập nhật và export ghi số dòng + 16 ký tự sha256; sổ rỗng, mất, bị cắt hay không nối tiếp đúng mốc → từ chối ghi, không tự dựng lại."
+      ],
+      "revised": "01/12/2026, cùng ngày đăng ký, trước phiên đầu 02/12, sau hai rà soát (độ trung thành, độ bền): sửa quy tắc 1, 3, 4, 9, 10, thêm 12–18. Quy tắc 4 và 9 là sửa lỗi chép (Holm của cổng cũ dùng p = max 3 cách; đoạn text ghi dừng sớm kiểm mọi phiên). Đoạn 'text', chiến lược, tham số cổng và dừng sớm KHÔNG đổi. Lần 2 (01/12 khoảng 15:30 KST, anh quyết, vẫn trước dữ liệu mới): cổng đóng băng và luật dừng sớm theo KTC chờ tín hiệu trải ≥ 6 tháng (đoạn text, gate, early_stop, quy tắc 6 và 9); bộ luật v3 với swing.JUMP 0,35 (quy tắc 15); anh duyệt các quy ước triển khai."
+    }
+  },
+  "computed": {
+    "computed_at": "2026-12-01T15:12:10+09:00",
+    "rules_hash_registered": "1291206b29ef",
+    "rules_hash_computed": "1291206b29ef",
+    "code_hash_registered": "7a491c046439",
+    "code_hash_computed": "7a491c046439",
+    "hashes_match": true,
+    "swing_py_sha256": "7a491c0464398c1f1c7a67bbab25ddc753a8c90c32d7e5eabc3194987b8f33c8",
+    "backtest_swing_py_sha256": "ffafa154fb979bc9aed83107b23572a714a66d5ec1aad389416aebe6a5b0a687",
+    "registration_sha256": "f67688750ae1c62bc44af9a6d9958b08e032ead673beece2161a10638db1f837",
+    "registration_sha256_of": "sha256 của JSON chuẩn hóa (sort_keys, ensure_ascii=False, separators=(',', ':')) của khóa 'registration'",
+    "registration_sha256_previous": [
+      "3bbb70a0765823fb0211227b50e1c9a4214c425c8351e457a38fc3c0e003aff2",
+      "dbf89f9d0844759dead0b71cfb69e3b21a75626a846655601dbcd1baad2af7cd"
+    ],
+    "swing_shadow_py_sha256": "ab4e99b397c7f00b14fdbd5df64b3dae5c65238da3e880f0ecbac9522663c3b3",
+    "swing_shadow_py_sha256_of": "sha256(swing_shadow.py) lúc đăng ký — dòng đầu sổ ghi lại khi mở sổ; khác → lượt chạy từ chối ghi (không nằm trong phần có băm để tránh băm vòng)",
+    "backtest_rerun_v3": {
+      "out": ".cache/swing/ket_qua_2026-12-01_v3",
+      "compared_with": ".cache/swing/ket_qua_2026-12-01",
+      "result": "chọn tổ hợp (chính, PIT-400, PIT-300), số liệu trong mẫu 2019–2022 và phán quyết cổng giữ nguyên; lệnh thật của S1, S2, S4 trùng khớp hoàn toàn; S3 khác 3 lệnh tín hiệu 11/2026; lệnh đối chứng ngẫu nhiên lệch nhẹ do chuỗi số ngẫu nhiên đổi"
+    }
+  }
+}

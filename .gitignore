@@ -39,3 +39,18 @@ bot_export.json
 daily_pick_ledger.jsonl
 daily_pick_export.json
 daily_pick_ledger.jsonl.lock
+
+# danh mục của anh — DỮ LIỆU CÁ NHÂN (repo CÔNG KHAI): input tác vụ chép từ Google Sheet + kết quả theo dõi
+portfolio_input.json
+portfolio_export.json
+
+# file tạm của ghi nguyên tử (bot_hunt._write_json_atomic) — có thể chứa dữ liệu cá nhân nếu tiến trình bị giết giữa chừng
+.tmp_*
+
+# sổ ghi ngầm lướt sóng (swing_shadow.py) — sổ CHỨA MÃ cổ phiếu (+ bản trước .bak), export cho Sheet; repo CÔNG KHAI
+# (swing_preregistration.json và swing_shadow_ledger.anchor.json KHÔNG nằm ở đây: bản đăng ký trước và mốc sổ — chỉ mã
+#  băm, không mã cổ phiếu — được commit làm mốc thời gian)
+swing_shadow_ledger.jsonl
+swing_shadow_ledger.jsonl.bak
+swing_shadow_export.json
+swing_shadow_ledger.jsonl.lock
