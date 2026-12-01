@@ -5,7 +5,12 @@ Màu, font, bo góc nằm ở .streamlit/config.toml; file này chỉ thêm HI�
 thanh bên & đầu trang kính mờ, thẻ nổi có bóng mềm, nút co giãn khi bấm, nội dung hiện dần.
 Người dùng bật "giảm chuyển động" trong hệ điều hành → tắt hết chuyển động.
 """
+import os
+
 import streamlit as st
+
+# Icon app KCI (cột giá trị + mũi tên đi lên) — tab trình duyệt của mọi trang và logo đầu thanh bên
+ICON = os.path.join(os.path.dirname(os.path.abspath(__file__)), "assets", "kci_icon.png")
 
 _EASE = "cubic-bezier(0.25, 0.1, 0.25, 1)"      # đường cong chuẩn của Apple
 
@@ -97,3 +102,5 @@ section[data-testid="stSidebar"] > div:first-child {{
 
 def apply() -> None:
     st.markdown(CSS, unsafe_allow_html=True)
+    if os.path.exists(ICON):
+        st.logo(ICON, size="large")

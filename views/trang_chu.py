@@ -18,7 +18,8 @@ sys.path.insert(0, _ROOT)
 import hotnews as H                                  # noqa: E402
 import megatrend as MT                               # noqa: E402
 
-st.set_page_config(page_title="Trang chủ — KCI", page_icon="🏠", layout="wide")
+import ui_theme as _UI                     # noqa: E402 — icon app KCI
+st.set_page_config(page_title="Trang chủ — KCI", page_icon=_UI.ICON, layout="wide")
 import guard as GD                                   # noqa: E402 — giờ Hàn Quốc dùng chung
 
 

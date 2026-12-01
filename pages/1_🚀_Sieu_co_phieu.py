@@ -20,7 +20,8 @@ import guard as GD                                   # noqa: E402
 from financials import fetch_financials, fin_complete  # noqa: E402
 from screener import TickerRegistry                  # noqa: E402
 
-st.set_page_config(page_title="Siêu cổ phiếu — KCI", page_icon="🚀", layout="wide")
+import ui_theme as _UI                     # noqa: E402 — icon app KCI
+st.set_page_config(page_title="Siêu cổ phiếu — KCI", page_icon=_UI.ICON, layout="wide")
 st.title("🚀 Tìm siêu cổ phiếu tiềm năng")
 GD.owner_panel()                                     # ô 🔒 Chủ app (giá & cảnh báo Toss dùng khóa riêng)
 st.caption("Bấm **Tìm** khi cần. Kết quả: mã có cấu trúc tăng (biểu đồ + doanh thu/lợi nhuận "

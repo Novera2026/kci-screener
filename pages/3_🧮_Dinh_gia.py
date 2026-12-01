@@ -31,7 +31,8 @@ import valuation as V                                  # noqa: E402
 import guard as GD                                     # noqa: E402
 from screener import TickerRegistry                    # noqa: E402
 
-st.set_page_config(page_title="Quy trình định giá — KCI", page_icon="🧮", layout="wide")
+import ui_theme as _UI                     # noqa: E402 — icon app KCI
+st.set_page_config(page_title="Quy trình định giá — KCI", page_icon=_UI.ICON, layout="wide")
 st.title("🧮 Quy trình định giá")
 GD.owner_panel()
 st.caption("Năm bước cho **một mã**: ① so sánh đối thủ **trong & ngoài nước** → ② phân tích & bóc tách tài chính → "

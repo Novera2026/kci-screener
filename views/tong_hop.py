@@ -49,7 +49,8 @@ try:
 except Exception:
     dart_unavailable = True
 
-st.set_page_config(page_title="KCI Screener", page_icon="📈", layout="wide")
+import ui_theme as _UI                     # noqa: E402 — icon app KCI
+st.set_page_config(page_title="KCI Screener", page_icon=_UI.ICON, layout="wide")
 
 # ---- Header ----
 st.title("📈 KCI Screener — KOSPI/KOSDAQ")

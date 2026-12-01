@@ -27,7 +27,8 @@ import screen as SC                                    # noqa: E402
 import valuation as V                                  # noqa: E402
 from screener import TickerRegistry                    # noqa: E402
 
-st.set_page_config(page_title="Sàng lọc cổ phiếu rẻ — KCI", page_icon="🔍", layout="wide")
+import ui_theme as _UI                     # noqa: E402 — icon app KCI
+st.set_page_config(page_title="Sàng lọc cổ phiếu rẻ — KCI", page_icon=_UI.ICON, layout="wide")
 st.title("🔍 Sàng lọc cổ phiếu rẻ")
 st.caption("Chọn **bộ tiêu chuẩn** → bấm **Chạy**. App tự lọc danh sách gốc (tầng 1: giá, P/E, P/B, ROE, cổ tức), **định giá "
            "sâu** mọi mã qua lọc bằng đúng quy trình trang 🧮, kiểm tầng 2 bằng BCTC DART (F-score, thanh toán, năm lỗ, "

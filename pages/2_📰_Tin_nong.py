@@ -17,7 +17,8 @@ sys.path.insert(0, _ROOT)
 import hotnews as H                                  # noqa: E402
 from screener import TickerRegistry                  # noqa: E402
 
-st.set_page_config(page_title="Tin nóng — KCI", page_icon="📰", layout="wide")
+import ui_theme as _UI                     # noqa: E402 — icon app KCI
+st.set_page_config(page_title="Tin nóng — KCI", page_icon=_UI.ICON, layout="wide")
 st.title("📰 Tin nóng & chủ đề dẫn dắt")
 st.caption("Cổ phiếu Hàn thường chạy theo **chủ đề + tin nóng**. Trang này gom realtime: chủ đề "
            "tăng mạnh nhất hôm nay, tin được **chấm điểm giá trị** (ưu tiên sự kiện làm thay đổi "
