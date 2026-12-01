@@ -245,10 +245,15 @@ def test_project_modules_matches_full_scan_and_is_fast():
     lib = sum(1 for m in list(sys.modules.values()) if "site-packages" in (getattr(m, "__file__", None) or ""))
     assert lib > 100 and n_first < lib / 10                                # không realpath module thư viện
     assert len(calls) - n_first <= 1                                       # tập module không đổi → chỉ realpath(root)
+    # so tương đối với cách quét cũ trên CÙNG máy (ngưỡng tuyệt đối 5 ms từng đỏ trên máy CI chậm: 6,2 ms / lần)
+    t = time.perf_counter()
+    for _ in range(3):
+        full_scan(root)
+    full = (time.perf_counter() - t) / 3
     t = time.perf_counter()
     for _ in range(20):
         RG.project_modules(root)
-    assert (time.perf_counter() - t) / 20 < 0.005
+    assert (time.perf_counter() - t) / 20 < full / 3
 
 
 def test_project_modules_notices_replaced_main_module(tmp_path, monkeypatch):
